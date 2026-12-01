@@ -1,11 +1,561 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horizonte Viajes</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f8fafc;
+    color: #1e293b;
+}
+
+/* NAVEGACIÓN */
+header {
+    background: #0f172a;
+    color: white;
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    margin-left: 1.2rem;
+    font-weight: 500;
+}
+
+header a:hover {
+    color: #38bdf8;
+}
+
+/* INICIO */
+#inicio {
+    min-height: 85vh;
+    background: linear-gradient(rgba(15,23,42,.7), rgba(15,23,42,.7)),
+    url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80') center/cover;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem 5%;
+}
+
+#inicio h1 {
+    font-size: 2.5rem;
+    margin-bottom: .8rem;
+}
+
+#inicio p {
+    max-width: 600px;
+    margin-bottom: 1.5rem;
+}
+
+.buscador {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    background: white;
+    padding: .6rem;
+    border-radius: 8px;
+}
+
+.buscador input,
+.buscador select {
+    padding: .6rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+}
+
+.buscador button {
+    padding: .6rem 1.2rem;
+    background: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#resultado-inicio {
+    margin-top: 1.2rem;
+    padding: .8rem 1.2rem;
+    background: #0284c7;
+    border-radius: 6px;
+    display: none;
+}
+
+/* DESTINOS - INTEGRANTE B */
+#destinos {
+    padding: 4rem 5%;
+    background: white;
+    text-align: center;
+}
+
+#destinos h2 {
+    font-size: 2rem;
+    color: #0f172a;
+    margin-bottom: .5rem;
+}
+
+#destinos .intro {
+    color: #475569;
+    margin-bottom: 2rem;
+}
+
+.contenedor-destinos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.tarjeta-destino {
+    background: #f8fafc;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(15,23,42,.10);
+    text-align: left;
+}
+
+.tarjeta-destino img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.info-destino {
+    padding: 1.2rem;
+}
+
+.info-destino h3 {
+    color: #0f172a;
+    margin-bottom: .5rem;
+}
+
+.info-destino p {
+    color: #475569;
+    line-height: 1.5;
+}
+
+.precio {
+    display: block;
+    color: #0284c7;
+    font-weight: bold;
+    margin: .9rem 0;
+}
+
+.btn-destino {
+    width: 100%;
+    padding: .7rem;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    background: #0284c7;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-destino:hover,
+.btn-reservar:hover {
+    background: #0369a1;
+}
+
+/* RESERVAS */
+#reservas {
+    padding: 4rem 5%;
+    background: #f1f5f9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#reservas h2 {
+    font-size: 2rem;
+    color: #0f172a;
+    margin-bottom: .5rem;
+    text-align: center;
+}
+
+#reservas > p {
+    color: #475569;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.contenedor-reserva {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(15,23,42,.08);
+    width: 100%;
+    max-width: 600px;
+}
+
+.form-grupo {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-fila {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-grupo label {
+    font-weight: 600;
+    margin-bottom: .4rem;
+    font-size: .9rem;
+}
+
+.form-grupo input,
+.form-grupo select,
+.form-grupo textarea {
+    padding: .7rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+.btn-reservar {
+    width: 100%;
+    padding: .8rem;
+    background: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: .5rem;
+}
+
+#confirmacion-reserva {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: #dcfce7;
+    border-left: 4px solid #16a34a;
+    color: #14532d;
+    border-radius: 6px;
+    display: none;
+    line-height: 1.5;
+}
+
+footer {
+    background: #0f172a;
+    color: #94a3b8;
+    text-align: center;
+    padding: 1rem;
+}
+
+@media (max-width: 550px) {
+    .form-fila {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
 </head>
+
 <body>
-    <h1>Pagina index</h1>
+
+<header>
+    <strong>Horizonte Viajes</strong>
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#destinos">Destinos</a>
+        <a href="#reservas">Reservas</a>
+    </nav>
+</header>
+
+<!-- INICIO -->
+<section id="inicio">
+
+    <h1>Explora el mundo sin límites</h1>
+
+    <p>
+        Encuentra paquetes turísticos todo incluido al mejor precio
+        y planifica tu próxima aventura hoy mismo.
+    </p>
+
+    <form class="buscador" id="form-inicio">
+
+        <input type="text" id="ciudad"
+        placeholder="¿A dónde quieres ir?" required>
+
+        <select id="personas">
+            <option value="1">1 Persona</option>
+            <option value="2" selected>2 Personas</option>
+            <option value="4">4 Personas</option>
+        </select>
+
+        <button type="submit">Cotizar Viaje</button>
+
+    </form>
+
+    <div id="resultado-inicio"></div>
+
+</section>
+
+<!-- DESTINOS - INTEGRANTE B -->
+<section id="destinos">
+
+    <h2>Descubre nuestros destinos</h2>
+
+    <p class="intro">
+        Elige tu próximo lugar favorito y disfruta de experiencias inolvidables.
+    </p>
+
+    <div class="contenedor-destinos">
+
+        <article class="tarjeta-destino">
+
+            <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=80" alt="Cancún">
+
+            <div class="info-destino">
+                <h3>Cancún, México</h3>
+                <p>Disfruta de playas de arena blanca y aguas turquesas.</p>
+                <span class="precio">Desde $350 USD</span>
+                <button class="btn-destino" onclick="elegirDestino('Cancún, México')">
+                    Elegir destino
+                </button>
+            </div>
+
+        </article>
+
+        <article class="tarjeta-destino">
+
+            <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=800&q=80" alt="Cusco">
+
+            <div class="info-destino">
+                <h3>Cusco, Perú</h3>
+                <p>Conoce la historia inca y la maravilla de Machu Picchu.</p>
+                <span class="precio">Desde $280 USD</span>
+                <button class="btn-destino" onclick="elegirDestino('Cusco, Perú')">
+                    Elegir destino
+                </button>
+            </div>
+
+        </article>
+
+        <article class="tarjeta-destino">
+
+            <img src="https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=800&q=80" alt="París">
+
+            <div class="info-destino">
+                <h3>París, Francia</h3>
+                <p>Visita monumentos famosos y disfruta de su gastronomía.</p>
+                <span class="precio">Desde $750 USD</span>
+                <button class="btn-destino" onclick="elegirDestino('París, Francia')">
+                    Elegir destino
+                </button>
+            </div>
+
+        </article>
+
+        <article class="tarjeta-destino">
+
+            <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80" alt="Santorini">
+
+            <div class="info-destino">
+                <h3>Santorini, Grecia</h3>
+                <p>Explora pueblos blancos y hermosos atardeceres.</p>
+                <span class="precio">Desde $680 USD</span>
+                <button class="btn-destino" onclick="elegirDestino('Santorini, Grecia')">
+                    Elegir destino
+                </button>
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- RESERVAS -->
+<section id="reservas">
+
+    <h2>Reserva tu Próxima Aventura</h2>
+
+    <p>
+        Completa tus datos y uno de nuestros asesores confirmará tu itinerario.
+    </p>
+
+    <div class="contenedor-reserva">
+
+        <form id="form-reservas">
+
+            <div class="form-grupo">
+                <label for="nombre-cliente">Nombre completo</label>
+                <input type="text" id="nombre-cliente"
+                placeholder="Ej. María Gómez" required>
+            </div>
+
+            <div class="form-fila">
+
+                <div class="form-grupo">
+                    <label for="correo-cliente">Correo electrónico</label>
+                    <input type="email" id="correo-cliente"
+                    placeholder="correo@ejemplo.com" required>
+                </div>
+
+                <div class="form-grupo">
+                    <label for="telefono-cliente">Teléfono / WhatsApp</label>
+                    <input type="tel" id="telefono-cliente"
+                    placeholder="+591 70000000" required>
+                </div>
+
+            </div>
+
+            <div class="form-fila">
+
+                <div class="form-grupo">
+                    <label for="destino-reserva">Destino elegido</label>
+                    <input type="text" id="destino-reserva"
+                    placeholder="Ej. Cancún, Cusco, Madrid" required>
+                </div>
+
+                <div class="form-grupo">
+                    <label for="fecha-viaje">Fecha de salida</label>
+                    <input type="date" id="fecha-viaje" required>
+                </div>
+
+            </div>
+
+            <div class="form-fila">
+
+                <div class="form-grupo">
+                    <label for="pasajeros-reserva">Cantidad de pasajeros</label>
+                    <select id="pasajeros-reserva">
+                        <option value="1">1 Persona</option>
+                        <option value="2" selected>2 Personas</option>
+                        <option value="3">3 Personas</option>
+                        <option value="4">4 Personas</option>
+                        <option value="5+">5 o más personas</option>
+                    </select>
+                </div>
+
+                <div class="form-grupo">
+                    <label for="paquete-reserva">Tipo de paquete</label>
+                    <select id="paquete-reserva">
+                        <option value="Todo Incluido">Todo Incluido</option>
+                        <option value="Vuelo + Hotel">Vuelo + Hotel</option>
+                        <option value="Solo Tours">Solo Tours y Excursiones</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-grupo">
+                <label for="notas-reserva">Comentarios o solicitudes especiales</label>
+                <textarea id="notas-reserva" rows="3"></textarea>
+            </div>
+
+            <button type="submit" class="btn-reservar">
+                Confirmar Solicitud de Reserva
+            </button>
+
+        </form>
+
+        <div id="confirmacion-reserva"></div>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>&copy; 2026 Horizonte Viajes - Proyecto Grupal</p>
+</footer>
+
+<script>
+
+// SCRIPT INICIO
+document.getElementById('form-inicio').addEventListener('submit', function(e) {
+
+    e.preventDefault();
+
+    const ciudad = document.getElementById('ciudad').value.trim();
+    const personas = document.getElementById('personas').value;
+    const precioBase = 350 * Number(personas);
+
+    const caja = document.getElementById('resultado-inicio');
+
+    caja.style.display = 'block';
+
+    caja.innerHTML = `¡Paquete disponible a <strong>${ciudad}</strong>
+    para ${personas} persona(s) desde
+    <strong>$${precioBase} USD</strong>! Baja a Reservas para confirmar.`;
+
+    document.getElementById('destino-reserva').value = ciudad;
+    document.getElementById('pasajeros-reserva').value = personas;
+
+});
+
+// SCRIPT DESTINOS
+function elegirDestino(destino) {
+
+    document.getElementById('destino-reserva').value = destino;
+
+    document.getElementById('reservas').scrollIntoView({
+        behavior: 'smooth'
+    });
+
+}
+
+// SCRIPT RESERVAS
+document.getElementById('form-reservas').addEventListener('submit', function(e) {
+
+    e.preventDefault();
+
+    const nombre = document.getElementById('nombre-cliente').value.trim();
+    const correo = document.getElementById('correo-cliente').value.trim();
+    const destino = document.getElementById('destino-reserva').value.trim();
+    const fecha = document.getElementById('fecha-viaje').value;
+    const pasajeros = document.getElementById('pasajeros-reserva').value;
+    const paquete = document.getElementById('paquete-reserva').value;
+
+    const codigoReserva = 'HV-' + Math.floor(100000 + Math.random() * 900000);
+
+    const cajaConfirmacion = document.getElementById('confirmacion-reserva');
+
+    cajaConfirmacion.style.display = 'block';
+
+    cajaConfirmacion.innerHTML = `
+        <strong>¡Solicitud recibida con éxito!</strong><br>
+        Código de seguimiento: <strong>${codigoReserva}</strong><br>
+        Gracias, <strong>${nombre}</strong>.
+        Hemos registrado tu solicitud para viajar a
+        <strong>${destino}</strong> (${pasajeros} pasajero(s),
+        paquete <em>${paquete}</em>) el día <strong>${fecha}</strong>.<br>
+        Enviamos los detalles de pago a <strong>${correo}</strong>.
+    `;
+
+    this.reset();
+
+});
+
+</script>
+
 </body>
 </html>
